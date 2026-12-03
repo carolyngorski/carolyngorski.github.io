@@ -55,6 +55,17 @@
         line-height: 1.6;
         max-width: 700px;
       }
+                    .about-row {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+      }
+      .about-photo {
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
                     .card {
         background: white;
         border-radius: 16px;
@@ -84,9 +95,12 @@
       <h1>Carolyn Gorski</h1>
       <p>Software Engineer</p>
     </div>
-        <section id="about">
+            <section id="about">
       <h2>About</h2>
-      <p>Hi, I'm Carolyn! I'm a software engineer in Brooklyn with a B.S. in Computer Science and Mathematics from Fordham University. I love building things end to end: lately that's a Python and SQL tracker for my TikTok Shop business, plus a UDP socket project with CRC error detection. I'm excited about roles in finance and beyond, where I can keep learning and ship real work.</p>
+      <div class="about-row">
+        <img class="about-photo" src="me.jpg" alt="Photo of Carolyn">
+        <p>Hi, I'm Carolyn! I'm a software engineer in Brooklyn with a B.S. in Computer Science and Mathematics from Fordham University. I love building things end to end: lately that's a Python and SQL tracker for my TikTok Shop business, plus a UDP socket project with CRC error detection. I'm excited about roles in finance and beyond, where I can keep learning and ship real work.</p>
+      </div>
     </section>
         <section id="projects">
       <h2>Projects</h2>
