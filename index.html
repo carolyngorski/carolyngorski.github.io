@@ -16,7 +16,7 @@
         box-sizing: border-box;
         color: #3b2f4a;
         font-family: Helvetica, Arial, sans-serif;
-        background-attachment: fixed;
+      
       }
       .hero h1 {
         font-size: 4rem;
@@ -55,6 +55,20 @@
         line-height: 1.6;
         max-width: 700px;
       }
+                    .card {
+        background: white;
+        border-radius: 16px;
+        padding: 24px;
+        max-width: 700px;
+        margin-bottom: 20px;
+      }
+      .card h3 {
+        margin-top: 0;
+      }
+      section a {
+        color: #3b2f4a;
+        font-weight: 600;
+      }
 
               
     </style>
@@ -73,6 +87,27 @@
         <section id="about">
       <h2>About</h2>
       <p>Hi, I'm Carolyn! I'm a software engineer in Brooklyn with a B.S. in Computer Science and Mathematics from Fordham University. I love building things end to end: lately that's a Python and SQL tracker for my TikTok Shop business, plus a UDP socket project with CRC error detection. I'm excited about roles in finance and beyond, where I can keep learning and ship real work.</p>
+    </section>
+        <section id="projects">
+      <h2>Projects</h2>
+      <div class="card">
+        <h3>TikTok Tracker</h3>
+        <p>Python, SQL, matplotlib. Loads TikTok Shop video data from a CSV into SQLite, then ranks hooks, products, sounds and formats by commission per view.</p>
+        <a href="https://github.com/carolyngorski/tiktok-tracker">View on GitHub</a>
+      </div>
+      <div class="card">
+        <h3>UDP Socket Programming</h3>
+        <p>Python. A client, forwarder and server that talk over UDP, with CRC32 error detection that catches corrupted messages.</p>
+        <a href="https://github.com/carolyngorski/UDP-Socket-Programming">View on GitHub</a>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>
+        <a href="https://github.com/carolyngorski">GitHub</a> ·
+        <a href="https://linkedin.com/in/carolyngorski">LinkedIn</a>
+      </p>
     </section>
   </body>
 </html>
