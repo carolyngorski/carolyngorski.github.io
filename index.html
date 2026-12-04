@@ -142,5 +142,17 @@
         <a href="https://linkedin.com/in/carolyngorski">LinkedIn</a>
       </p>
     </section>
+
+
+        <script>
+      const sky = document.getElementById("layer-sky");
+      const skyline = document.getElementById("layer-skyline");
+
+      window.addEventListener("scroll", function () {
+        const y = window.scrollY;
+        sky.style.transform = "translateY(" + y * 0.2 + "px)";
+        skyline.style.transform = "translateY(" + y * 0.1 + "px)";
+      });
+    </script>
   </body>
 </html>
