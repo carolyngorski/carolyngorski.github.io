@@ -147,11 +147,13 @@
         <script>
       const sky = document.getElementById("layer-sky");
       const skyline = document.getElementById("layer-skyline");
+      const water = document.getElementById("layer-water");
 
       window.addEventListener("scroll", function () {
         const y = window.scrollY;
         sky.style.transform = "translateY(" + y * 0.2 + "px)";
         skyline.style.transform = "translateY(" + y * 0.1 + "px)";
+        water.style.transform = "translateY(" + y * 0.05 + "px)";
       });
     </script>
   </body>
