@@ -219,7 +219,9 @@
 #contact h2 { font-size: 3.5rem; }
 .email { font-size: 1.6rem; margin-top: 30px; }
 
-      #contact .email { margin: 30px auto 0; }    
+      #contact .email { margin: 30px auto 0; }   
+
+              .exp-img.shot video { width: 100%; height: 100%; object-fit: contain; }
 
               /* Phones and small screens */
 @media (max-width: 800px) {
@@ -341,8 +343,7 @@
   </div>
 
   <div class="exp reverse">
-    <div class="exp-img soft"><i class="fa-solid fa-network-wired"></i></div>
-    <div class="card">
+<div class="exp-img shot"><video src="udp.mp4" autoplay muted loop playsinline></video></div>    <div class="card">
       <div class="card-row"><span>UDP Socket Programming</span></div>
       <p>A client, forwarder and server that talk over UDP, with CRC32 error detection that catches corrupted messages.</p>
       <div class="tech">
