@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Carolyn Gorski</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
             <style>
@@ -215,7 +216,30 @@
 #contact h2 { font-size: 3.5rem; }
 .email { font-size: 1.6rem; margin-top: 30px; }
 
-      #contact .email { margin: 30px auto 0; }        
+      #contact .email { margin: 30px auto 0; }    
+
+              /* Phones and small screens */
+@media (max-width: 800px) {
+  section { padding: 40px 6%; }
+  .hero h1 { font-size: 2.6rem; }
+  .hero p { font-size: 1.2rem; }
+  nav { flex-wrap: wrap; justify-content: center; gap: 14px; padding: 10px 18px; }
+
+  .about-row { flex-direction: column; text-align: center; }
+
+  .exp, .exp.reverse { display: block; margin-bottom: 50px; }
+  .exp-img { height: 200px; }
+  .exp .card, .exp.reverse .card { margin: -30px 12px 0; }
+
+  .edu { flex-direction: column; text-align: center; gap: 24px; }
+  .edu-logo { width: 180px; height: 180px; }
+  .edu-head { flex-direction: column; align-items: center; gap: 4px; }
+  .tags { justify-content: center; }
+
+  #contact h2 { font-size: 2.4rem; }
+  .social a { width: 70px; height: 70px; font-size: 2.2rem; }
+  .email { font-size: 1.2rem; }
+}
     </style>
 
 
