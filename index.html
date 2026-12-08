@@ -162,25 +162,58 @@
   transition: transform 0.2s, background 0.2s;
 }
 .social a:hover { transform: translateY(-6px); background: #ece3f0; }  
-
-              /* Work experience: overlapping logo + card, alternating sides */
-.exp { display: flex; align-items: center; max-width: 900px; margin: 0 0 40px; }
-.exp.reverse { flex-direction: row-reverse; }
-.exp .logo {
-  width: 160px;
-  height: 160px;
-  z-index: 2;
-  box-shadow: 0 6px 20px rgba(59, 47, 74, 0.15);
+/* Work experience: big image + overlapping card, alternating */
+.exp {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  max-width: 1000px;
+  margin: 0 0 70px;
 }
+.exp-img {
+  grid-column: 1 / 8;
+  grid-row: 1;
+  align-self: start;
+  height: 300px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 20px rgba(59, 47, 74, 0.12);
+}
+.exp-img img { max-width: 50%; max-height: 70%; object-fit: contain; }
+.exp-img.soft { background: #ece3f0; font-size: 5rem; }
 .exp .card {
-  margin: 0 0 0 -50px;
-  padding: 28px 28px 28px 75px;
+  grid-column: 6 / 13;
+  grid-row: 1;
+  align-self: end;
+  margin: 120px 0 0;
   max-width: none;
   position: relative;
-  z-index: 1;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(59, 47, 74, 0.18);
 }
-.exp.reverse .card { margin: 0 -50px 0 0; padding: 28px 75px 28px 28px; }
+.exp.reverse .exp-img { grid-column: 6 / 13; }
+.exp.reverse .card { grid-column: 1 / 8; }
+.card-row { display: flex; justify-content: space-between; gap: 16px; font-weight: 600; margin-bottom: 8px; }
+.card-row.sub { color: #7a6a8a; font-weight: 500; margin-bottom: 14px; }
+.exp .card li { font-size: 1rem; }
 
+              /* Education: logo left, text right, no card */
+.edu { display: flex; align-items: center; gap: 60px; max-width: 1000px; }
+.edu-logo { width: 240px; height: 240px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.edu-text { flex: 1; }
+.edu-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.edu-head h3 { font-size: 2rem; margin: 0; }
+.edu-head span { font-size: 1.4rem; font-weight: 600; }
+.degree { font-size: 1.3rem; font-weight: 600; margin: 8px 0 24px; max-width: none; }
+.edu-text h4 { font-size: 1.3rem; margin: 0 0 12px; }
+.edu .tags span { border-radius: 2px; }
+
+/* Contact: bigger, like his */
+#contact h2 { font-size: 3.5rem; }
+.email { font-size: 1.6rem; margin-top: 30px; }
               
     </style>
 
@@ -211,14 +244,14 @@
       </div>
     </section>
 
-   <section id="experience">
+ <section id="experience">
   <h2>Work Experience</h2>
 
   <div class="exp">
-    <img class="logo" src="finality.jpg" alt="Finality LLC logo">
+    <div class="exp-img"><img src="finality.jpg" alt="Finality LLC logo"></div>
     <div class="card">
-      <h3>Cyber Security Engineer</h3>
-      <p class="meta">Finality LLC · Mar 2023 – Mar 2024</p>
+      <div class="card-row"><span>Cyber Security Engineer</span></div>
+      <div class="card-row sub"><span>Finality LLC</span><span>Mar 2023 – Mar 2024</span></div>
       <ul>
         <li>Supported secure Linux-based systems and infrastructure in a government-contracted environment.</li>
         <li>Automated system and security tasks with Bash/Shell and Ansible, improving reliability and reducing manual work.</li>
@@ -230,10 +263,10 @@
   </div>
 
   <div class="exp reverse">
-    <img class="logo" src="lloyd.jpg" alt="The Lloyd Group logo">
+    <div class="exp-img"><img src="lloyd.jpg" alt="The Lloyd Group logo"></div>
     <div class="card">
-      <h3>Service Desk / Lab Technician Intern</h3>
-      <p class="meta">The Lloyd Group · Oct 2021 – Jan 2022</p>
+      <div class="card-row"><span>Service Desk / Lab Technician Intern</span></div>
+      <div class="card-row sub"><span>The Lloyd Group</span><span>Oct 2021 – Jan 2022</span></div>
       <ul>
         <li>Troubleshot and resolved IT issues for clients and staff by email, phone, and in person.</li>
         <li>Tested and analyzed system and software performance.</li>
@@ -243,10 +276,10 @@
   </div>
 
   <div class="exp">
-    <div class="logo icon"><i class="fa-solid fa-bag-shopping"></i></div>
+    <div class="exp-img soft"><i class="fa-solid fa-bag-shopping"></i></div>
     <div class="card">
-      <h3>Content Creator / Digital Commerce</h3>
-      <p class="meta">Self-employed · Jan 2026 – Present</p>
+      <div class="card-row"><span>Content Creator / Digital Commerce</span></div>
+      <div class="card-row sub"><span>Self-employed</span><span>Jan 2026 – Present</span></div>
       <ul>
         <li>Run a TikTok Shop affiliate business, tracking content performance and sales data to decide what to make next.</li>
         <li>Use AI tools daily to analyze data and automate repetitive work.</li>
@@ -254,7 +287,6 @@
     </div>
   </div>
 </section>
-
     
         <section id="projects">
       <h2>Projects</h2>
@@ -270,24 +302,25 @@
       </div>
     </section>
 
-    <section id="education">
+   <section id="education">
   <h2>Education</h2>
-  <div class="card">
-    <div class="edu-row">
-      <img class="logo fill" src="fordham.jpg" alt="Fordham University seal">
-      <div>
+  <div class="edu">
+    <img class="edu-logo" src="fordham.jpg" alt="Fordham University seal">
+    <div class="edu-text">
+      <div class="edu-head">
         <h3>Fordham University</h3>
-        <p>B.S. in Computer Science and Mathematics, May 2023</p>
+        <span>May 2023</span>
       </div>
-    </div>
-    <h4>Relevant coursework</h4>
-    <div class="tags">
-      <span>Computer Organization</span>
-      <span>Data Structures</span>
-      <span>Computer Algorithms</span>
-      <span>Cybersecurity and Applications</span>
-      <span>Theory of Computation</span>
-      <span>Discrete Mathematics</span>
+      <p class="degree">B.S. in Computer Science and Mathematics</p>
+      <h4>Relevant Coursework</h4>
+      <div class="tags">
+        <span>Computer Organization</span>
+        <span>Data Structures</span>
+        <span>Computer Algorithms</span>
+        <span>Cybersecurity and Applications</span>
+        <span>Theory of Computation</span>
+        <span>Discrete Mathematics</span>
+      </div>
     </div>
   </div>
 </section>
@@ -295,11 +328,12 @@
        
 
     <section id="contact">
-      <h2>Contact</h2>
+      <h2>Contact me!</h2>
       <div class="social">
   <a href="https://github.com/carolyngorski" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
   <a href="https://linkedin.com/in/carolyngorski" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-</div>
+<p class="email"><a href="mailto:cgorski@fordham.edu">cgorski@fordham.edu</a></p>
+      </div>
     </section>
 
 
